@@ -1,0 +1,112 @@
+CREATE DATABASE atividade_select;
+USE atividade_select;
+CREATE TABLE clientes (
+id_cliente INT AUTO_INCREMENT PRIMARY KEY,
+nome VARCHAR(100),
+cidade VARCHAR(100),
+idade INT
+);
+CREATE TABLE produtos (
+id_produto INT AUTO_INCREMENT PRIMARY KEY,
+nome_produto VARCHAR(100),
+categoria VARCHAR(50),
+preco DECIMAL(10,2),
+estoque INT
+);
+INSERT INTO clientes (nome, cidade, idade) VALUES
+('Ana Souza', 'Campinas', 25),
+('Carlos Lima', 'São Paulo', 40),
+('Fernanda Alves', 'Campinas', 32),
+('João Pedro', 'Hortolândia', 28),
+('Mariana Costa', 'Sumaré', 35),
+('Ricardo Gomes', 'Campinas', 45),
+('Juliana Rocha', 'São Paulo', 22),
+('Bruno Martins', 'Sumaré', 30),
+('Patrícia Dias', 'Campinas', 27),
+('Lucas Fernandes', 'Hortolândia', 33),
+('Camila Ribeiro', 'Campinas', 29),
+('Eduardo Silva', 'São Paulo', 50),
+('Amanda Freitas', 'Sumaré', 26),
+('Felipe Santos', 'Campinas', 38),
+('Renata Oliveira', 'Hortolândia', 41);
+INSERT INTO produtos (nome_produto, categoria, preco, estoque) VALUES
+('Notebook', 'Eletrônicos', 3500.00, 10),
+('Mouse', 'Eletrônicos', 80.00, 100),
+('Teclado', 'Eletrônicos', 150.00, 80),
+('Cadeira', 'Móveis', 600.00, 20),
+('Mesa', 'Móveis', 900.00, 15),
+('Celular', 'Eletrônicos', 2500.00, 25),
+('Fone de ouvido', 'Eletrônicos', 200.00, 50),
+('Impressora', 'Eletrônicos', 1200.00, 12),
+('Sofá', 'Móveis', 2000.00, 5),
+('Luminária', 'Decoração', 120.00, 40),
+('Tapete', 'Decoração', 300.00, 30),
+('Quadro', 'Decoração', 180.00, 25),
+('Monitor', 'Eletrônicos', 1300.00, 18),
+('Estante', 'Móveis', 750.00, 10),
+('Carregador', 'Eletrônicos', 90.00, 60);
+SELECT * FROM clientes;
+SELECT * FROM produtos;
+SELECT nome, cidade FROM clientes;
+SELECT nome_produto, preco FROM produtos;
+SELECT * FROM clientes
+WHERE cidade = 'Campinas';
+SELECT * FROM produtos
+WHERE categoria = 'Móveis';
+SELECT * FROM produtos
+WHERE preco > 500;
+SELECT * FROM clientes
+WHERE idade < 30;
+SELECT * FROM clientes
+WHERE cidade = 'Campinas'
+AND idade > 30;
+SELECT * FROM produtos
+WHERE categoria = 'Eletrônicos'
+AND preco > 100;
+SELECT * FROM clientes 
+WHERE cidade = 'Campinas'
+OR cidade = 'São Paulo';
+SELECT * FROM produtos
+WHERE categoria = 'Decoração'
+OR categoria = 'Móveis';
+SELECT *
+FROM clientes
+WHERE nome LIKE 'A%';
+SELECT *
+FROM produtos
+WHERE nome_produto LIKE 'C%';
+SELECT *
+FROM produtos
+ORDER BY preco;
+SELECT *
+FROM produtos
+ORDER BY preco DESC;
+SELECT *
+FROM clientes
+ORDER BY idade DESC;
+SELECT cidade,
+COUNT(*) AS total
+FROM clientes
+GROUP BY cidade;
+SELECT categoria,
+COUNT(*) AS total
+FROM produtos
+GROUP BY categoria;
+SELECT categoria,
+SUM(preco) AS total
+FROM produtos
+GROUP BY categoria;
+SELECT categoria,
+AVG(preco) AS media
+FROM produtos
+GROUP BY categoria;
+SELECT cidade,
+COUNT(*) AS total
+FROM clientes
+GROUP BY cidade
+HAVING COUNT(*) > 3;
+SELECT categoria,
+SUM(preco) AS total
+FROM produtos
+GROUP BY categoria
+HAVING SUM(preco) > 300;

@@ -1,0 +1,47 @@
+CREATE DATABASE empresa_db6;
+USE empresa_db6;
+CREATE TABLE funcionarios (
+id INT AUTO_INCREMENT PRIMARY KEY,
+nome VARCHAR(100) NOT NULL,
+cargo VARCHAR(50) NOT NULL,
+salario DECIMAL (10,2) NOT NULL);
+INSERT INTO funcionarios (nome, cargo, salario) VALUES 
+('Carla Mendes', 'RH', '5200');
+ALTER TABLE funcionarios ADD COLUMN data_admissao DATE NOT NULL DEFAULT '2026-02-10';
+INSERT INTO funcionarios (nome, cargo, salario) VALUES 
+('Larissa Freitas', 'Editora', '6000');
+ALTER TABLE funcionarios DROP COLUMN cargo;
+INSERT INTO funcionarios (nome, salario) VALUES 
+('Pedro Tamires', '3000');
+ALTER TABLE funcionarios MODIFY COLUMN salario DECIMAL (12,2);
+INSERT INTO funcionarios (nome, salario) VALUES 
+('Marco Antônio', '7000.56');
+CREATE TABLE departamentos (
+id INT AUTO_INCREMENT PRIMARY KEY,
+nome VARCHAR(100) NOT NULL);
+INSERT INTO departamentos (nome) VALUES 
+('RH');
+INSERT INTO departamentos (nome) VALUES 
+('TI');
+INSERT INTO departamentos (nome) VALUES 
+('Mkt');
+ALTER TABLE funcionarios ADD COLUMN departamento_id INT;
+INSERT INTO funcionarios (nome, salario, departamento_id) VALUES ('Jaqueline Rousseau', '4000', '2');
+INSERT INTO departamentos (nome) VALUES ('Publicidade');
+ALTER TABLE funcionarios ADD CONSTRAINT fk_departamento_id FOREIGN KEY (departamento_id) REFERENCES departamentos(id);
+INSERT INTO funcionarios (nome, salario, departamento_id) VALUES ('Petit Moraes', '10000', '3');
+ALTER TABLE departamentos ADD COLUMN orcamentos DECIMAL(12,2);
+INSERT INTO departamentos (nome, orcamentos) VALUES ('Vendas', '20000'); 
+ALTER TABLE departamentos DROP COLUMN orcamentos;
+INSERT INTO departamentos (nome) VALUES ('Financeiro');
+ALTER TABLE departamentos MODIFY COLUMN nome VARCHAR(150);
+INSERT INTO departamentos (nome) VALUES ('Operações');
+INSERT INTO funcionarios (nome, salario, departamento_id) VALUES ('Fernanda Moraes', '30000', '4');
+RENAME TABLE departamentos TO setores;
+INSERT INTO setores (nome) VALUES ('Gerenciamento');
+INSERT INTO funcionarios (nome, salario, departamento_id) VALUES ('Nick Moraes', '15000', '5');
+ALTER TABLE funcionarios ADD COLUMN status VARCHAR(20) DEFAULT 'ativo';
+INSERT INTO funcionarios (nome, salario, departamento_id) VALUES ('Rodrigo Miguel', '50000', '2');
+SET SQL_SAFE_UPDATES = 0;
+UPDATE funcionarios SET data_admissao='2026-02-10';
+INSERT INTO funcionarios (nome, salario, departamento_id) VALUES ('Nino de Moraes', '90000', '3');
